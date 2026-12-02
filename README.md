@@ -11,6 +11,7 @@ dotnet add package HumeAI
 ## Features
 
 - Expression Measurement (Batch) -- Submit audio, video, text, or images for emotion analysis
+- Audio Decisions -- Ask typed questions about WAV/MP3 audio and retrieve run/token metadata with `HumeAI.AudioDecisions.HumeAudioDecisionsClient`
 - Empathic Voice Interface (EVI) -- Conversational AI with emotion understanding
 - Text-to-Speech (TTS) -- Emotionally expressive speech synthesis
 - Microsoft.Extensions.AI -- AIFunction tools for use with any IChatClient
