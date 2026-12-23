@@ -16,13 +16,13 @@ namespace HumeAI.AudioDecisions
         public required global::HumeAI.AudioDecisions.DecisionsRequest Request { get; set; }
 
         /// <summary>
-        /// The audio of a request with one file, MP3 or WAV, in a part named `file`. Do not send it with named files.
+        /// The audio of a request with one file: an MP3, WAV, or raw mono PCM recording. For PCM, set the part’s content type to `audio/pcm` with `rate` and `channels=1`. Do not send it with named files.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("file")]
         public byte[]? File { get; set; }
 
         /// <summary>
-        /// The audio of a request with one file, MP3 or WAV, in a part named `file`. Do not send it with named files.
+        /// The audio of a request with one file: an MP3, WAV, or raw mono PCM recording. For PCM, set the part’s content type to `audio/pcm` with `rate` and `channels=1`. Do not send it with named files.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("filename")]
         public string? Filename { get; set; }
@@ -40,10 +40,10 @@ namespace HumeAI.AudioDecisions
         /// The `request` part: the questions to answer and optional context.
         /// </param>
         /// <param name="file">
-        /// The audio of a request with one file, MP3 or WAV, in a part named `file`. Do not send it with named files.
+        /// The audio of a request with one file: an MP3, WAV, or raw mono PCM recording. For PCM, set the part’s content type to `audio/pcm` with `rate` and `channels=1`. Do not send it with named files.
         /// </param>
         /// <param name="filename">
-        /// The audio of a request with one file, MP3 or WAV, in a part named `file`. Do not send it with named files.
+        /// The audio of a request with one file: an MP3, WAV, or raw mono PCM recording. For PCM, set the part’s content type to `audio/pcm` with `rate` and `channels=1`. Do not send it with named files.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

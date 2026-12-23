@@ -9,7 +9,7 @@ namespace HumeAI.AudioDecisions
     /// - `message_invalid`: the request body is malformed or does not match the schema outside a question, for example because a decisions request has no `request` part, no audio file or more than one part named `file`, or an input tokens request has neither `audio_duration_ms` nor `files`. In a request with several files, also when a part name is not valid, no question marks one of the files, or the files or groups of questions are over the limit.<br/>
     /// - `question_invalid`: a question is invalid, including when it does not match the schema, for example because it has duplicate option names or fewer than two options. In a request with several files, also when it marks no file or one that was not uploaded.<br/>
     /// - `audio_decode_failed`: the audio file could not be decoded.<br/>
-    /// - `audio_format_unsupported`: the audio file is not MP3 or WAV.<br/>
+    /// - `audio_format_unsupported`: send MP3, WAV, or raw mono PCM declared with `audio/pcm`. A named file must be MP3 or WAV.<br/>
     /// - `audio_too_short`: an audio file is shorter than 1 second, or `audio_duration_ms` is under 1000.<br/>
     /// - `audio_too_long`: an audio file is longer than 5 minutes, `audio_duration_ms` is over 300000, or the files one question plays are longer than 10 minutes in total.<br/>
     /// - `marker_limit_exceeded`: a text marks more than one file. Requests with several files only.<br/>
@@ -38,7 +38,7 @@ namespace HumeAI.AudioDecisions
         /// </summary>
         AudioDecodeFailed,
         /// <summary>
-        /// the audio file is not MP3 or WAV.
+        /// send MP3, WAV, or raw mono PCM declared with `audio/pcm`. A named file must be MP3 or WAV.
         /// </summary>
         AudioFormatUnsupported,
         /// <summary>
