@@ -43,7 +43,7 @@ namespace HumeAI.AudioDecisions
 
         /// <summary>
         /// Estimate input tokens<br/>
-        /// Estimates the input tokens of a decisions request from its questions and the duration of its audio. The body takes the same `context` and `questions` as the `request` part of a `POST /v0/decisions/file` request, plus `audio_duration_ms`, the duration of the audio file in milliseconds.
+        /// Estimates the input tokens of a decisions request from its questions and the duration of its audio. The body takes the same `context` and `questions` as the `request` part of a `POST /v0/decisions/file` request, plus the duration of the audio in milliseconds: `audio_duration_ms` for a request with one file, or `files` for a request with several.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -66,7 +66,7 @@ namespace HumeAI.AudioDecisions
         }
         /// <summary>
         /// Estimate input tokens<br/>
-        /// Estimates the input tokens of a decisions request from its questions and the duration of its audio. The body takes the same `context` and `questions` as the `request` part of a `POST /v0/decisions/file` request, plus `audio_duration_ms`, the duration of the audio file in milliseconds.
+        /// Estimates the input tokens of a decisions request from its questions and the duration of its audio. The body takes the same `context` and `questions` as the `request` part of a `POST /v0/decisions/file` request, plus the duration of the audio in milliseconds: `audio_duration_ms` for a request with one file, or `files` for a request with several.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -411,7 +411,44 @@ namespace HumeAI.AudioDecisions
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // The credential does not grant access to this API, or the organization is not permitted to use it. Contact support to request access.
+                            // The organization's billing does not allow the request, for example because it has no payment method on file, has an unpaid invoice or has used up its credits; `message` says why and what to do. An unpaid invoice refuses every operation here; having no payment method refuses only asking for decisions; any other reason refuses asking for decisions and counting input tokens. An admin can resolve it in the Hume Cloud portal.
+                            if ((int)__response.StatusCode == 402)
+                            {
+                                string? __content_402 = null;
+                                global::System.Exception? __exception_402 = null;
+                                global::HumeAI.AudioDecisions.ErrorBody? __value_402 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::HumeAI.AudioDecisions.ErrorBody.FromJson(__content_402, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::HumeAI.AudioDecisions.ErrorBody.FromJson(__content_402, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_402 = __ex;
+                                }
+
+
+                                throw global::HumeAI.AudioDecisions.ApiException<global::HumeAI.AudioDecisions.ErrorBody>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_402 is { Length: > 0 } ? __content_402 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_402,
+                                    responseBody: __content_402,
+                                    responseObject: __value_402,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // The credential does not grant access to this API, or the organization is not permitted to use it. Check the API key's permissions on the API keys page of Hume Cloud. To request access for the organization, use the contact form at https://www.hume.ai/contact-form.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
@@ -694,13 +731,16 @@ namespace HumeAI.AudioDecisions
         }
         /// <summary>
         /// Estimate input tokens<br/>
-        /// Estimates the input tokens of a decisions request from its questions and the duration of its audio. The body takes the same `context` and `questions` as the `request` part of a `POST /v0/decisions/file` request, plus `audio_duration_ms`, the duration of the audio file in milliseconds.
+        /// Estimates the input tokens of a decisions request from its questions and the duration of its audio. The body takes the same `context` and `questions` as the `request` part of a `POST /v0/decisions/file` request, plus the duration of the audio in milliseconds: `audio_duration_ms` for a request with one file, or `files` for a request with several.
         /// </summary>
         /// <param name="audioDurationMs">
-        /// The duration of the audio file the decisions request would send, in milliseconds. A duration under 1 second is rejected with `audio_too_short`, and one over 5 minutes with `audio_too_long`.
+        /// For a request with one file, uploaded as `file`: its duration in milliseconds. A duration under 1 second is rejected with `audio_too_short`, and one over 5 minutes with `audio_too_long`.
+        /// </param>
+        /// <param name="files">
+        /// For a request with several files: the duration of each, keyed by the name of the part it would be uploaded in. An error in one file names it in `param`, such as `/files/take_a`.
         /// </param>
         /// <param name="context">
-        /// Background information the model considers alongside the audio, such as the setting or who is speaking.
+        /// Background information the model considers alongside the audio, such as the setting or who is speaking. It cannot mark a file.
         /// </param>
         /// <param name="questions">
         /// The questions to answer: at most 20 `noul`, `choice` and `score` questions together, and at most 5 `span` questions. Each key is a question ID you choose, such as `agent_tone`, and can be any non-empty string of up to 256 characters. The response returns each answer under the same ID.
@@ -709,8 +749,9 @@ namespace HumeAI.AudioDecisions
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::HumeAI.AudioDecisions.InputTokensResponse> DecisionsInputTokensAsync(
-            int audioDurationMs,
             global::System.Collections.Generic.Dictionary<string, global::HumeAI.AudioDecisions.Question> questions,
+            int? audioDurationMs = default,
+            global::System.Collections.Generic.Dictionary<string, global::HumeAI.AudioDecisions.FileDuration>? files = default,
             string? context = default,
             global::HumeAI.AudioDecisions.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -718,6 +759,7 @@ namespace HumeAI.AudioDecisions
             var __request = new global::HumeAI.AudioDecisions.InputTokensRequest
             {
                 AudioDurationMs = audioDurationMs,
+                Files = files,
                 Context = context,
                 Questions = questions,
             };

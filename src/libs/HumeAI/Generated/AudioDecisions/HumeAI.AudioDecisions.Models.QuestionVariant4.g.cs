@@ -4,7 +4,7 @@
 namespace HumeAI.AudioDecisions
 {
     /// <summary>
-    /// Asks when an event occurs in the audio.
+    /// Asks when an event occurs in the audio. Send it in a request with one file, uploaded as `file`.
     /// </summary>
     public sealed partial class QuestionVariant4
     {

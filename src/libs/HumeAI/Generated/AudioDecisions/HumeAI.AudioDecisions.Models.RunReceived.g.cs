@@ -4,12 +4,12 @@
 namespace HumeAI.AudioDecisions
 {
     /// <summary>
-    /// The `file` part a run received, and the input tokens it was billed.
+    /// The audio a run received, and the input tokens it was billed.
     /// </summary>
     public sealed partial class RunReceived
     {
         /// <summary>
-        /// The size of the `file` part as sent, in bytes.
+        /// The size of the audio as sent, in bytes. For a request with several files, it is their total size.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("file_bytes")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -31,7 +31,7 @@ namespace HumeAI.AudioDecisions
         /// Initializes a new instance of the <see cref="RunReceived" /> class.
         /// </summary>
         /// <param name="fileBytes">
-        /// The size of the `file` part as sent, in bytes.
+        /// The size of the audio as sent, in bytes. For a request with several files, it is their total size.
         /// </param>
         /// <param name="inputTokens">
         /// The input tokens the run was billed: the decisions response's `received.input_tokens`. Absent for a run that was not billed.

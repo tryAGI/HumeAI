@@ -4,7 +4,7 @@
 namespace HumeAI.AudioDecisions
 {
     /// <summary>
-    /// One model inference, as the list returns it.
+    /// One run, as the list returns it.
     /// </summary>
     public sealed partial class RunSummary
     {
@@ -45,7 +45,7 @@ namespace HumeAI.AudioDecisions
         public required global::System.DateTime EndedAt { get; set; }
 
         /// <summary>
-        /// The `file` part a run received, and the input tokens it was billed.
+        /// The audio a run received, and the input tokens it was billed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("received")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -76,7 +76,7 @@ namespace HumeAI.AudioDecisions
         /// When the run ended.
         /// </param>
         /// <param name="received">
-        /// The `file` part a run received, and the input tokens it was billed.
+        /// The audio a run received, and the input tokens it was billed.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

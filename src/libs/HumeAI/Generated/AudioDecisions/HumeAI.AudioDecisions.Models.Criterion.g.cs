@@ -16,7 +16,7 @@ namespace HumeAI.AudioDecisions
         public required string Name { get; set; }
 
         /// <summary>
-        /// More detail on when the option applies, which the model reads along with the name.
+        /// More detail on when the option applies, which the model reads along with the name. The description counts toward the 2,000 characters a question can hold in total. In a request with several files, a description that is only a marker, such as `{{take_a}}`, makes the option that file.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("description")]
         public string? Description { get; set; }
@@ -34,7 +34,7 @@ namespace HumeAI.AudioDecisions
         /// The option, unique within the question. The model reads it and answers are keyed by it, so make it short and self-explanatory.
         /// </param>
         /// <param name="description">
-        /// More detail on when the option applies, which the model reads along with the name.
+        /// More detail on when the option applies, which the model reads along with the name. The description counts toward the 2,000 characters a question can hold in total. In a request with several files, a description that is only a marker, such as `{{take_a}}`, makes the option that file.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

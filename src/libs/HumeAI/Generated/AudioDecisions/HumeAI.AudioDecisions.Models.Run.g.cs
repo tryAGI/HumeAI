@@ -4,7 +4,7 @@
 namespace HumeAI.AudioDecisions
 {
     /// <summary>
-    /// One model inference in full, including the request it evaluated.
+    /// One run in full, including the request it evaluated.
     /// </summary>
     public sealed partial class Run
     {
@@ -45,14 +45,14 @@ namespace HumeAI.AudioDecisions
         public required global::System.DateTime EndedAt { get; set; }
 
         /// <summary>
-        /// The `file` part a run received, and the input tokens it was billed.
+        /// The audio a run received, and the input tokens it was billed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("received")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::HumeAI.AudioDecisions.RunReceived Received { get; set; }
 
         /// <summary>
-        /// The `request` part the run evaluated: its `context` and `questions`, as sent. `null` when the organization has zero data retention, which keeps nothing a run was sent or answered.
+        /// The `request` part the run evaluated: its `context` and `questions`, as sent. `null` when the organization has zero data retention, which keeps nothing a run was sent or answered, or when the run is older than the retention window and its content has been deleted.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("request")]
         public global::HumeAI.AudioDecisions.DecisionsRequest? Request { get; set; }
@@ -82,10 +82,10 @@ namespace HumeAI.AudioDecisions
         /// When the run ended.
         /// </param>
         /// <param name="received">
-        /// The `file` part a run received, and the input tokens it was billed.
+        /// The audio a run received, and the input tokens it was billed.
         /// </param>
         /// <param name="request">
-        /// The `request` part the run evaluated: its `context` and `questions`, as sent. `null` when the organization has zero data retention, which keeps nothing a run was sent or answered.
+        /// The `request` part the run evaluated: its `context` and `questions`, as sent. `null` when the organization has zero data retention, which keeps nothing a run was sent or answered, or when the run is older than the retention window and its content has been deleted.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

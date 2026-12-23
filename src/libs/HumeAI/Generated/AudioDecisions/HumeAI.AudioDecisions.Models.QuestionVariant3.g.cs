@@ -16,7 +16,7 @@ namespace HumeAI.AudioDecisions
         public global::HumeAI.AudioDecisions.QuestionVariant3Type Type { get; set; }
 
         /// <summary>
-        /// The question, written in natural language.
+        /// The question, written in natural language. In a request with several files, it can mark one file, such as `{{take_a}}`, which plays at that point in the text.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("instructions")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -39,7 +39,7 @@ namespace HumeAI.AudioDecisions
         /// Initializes a new instance of the <see cref="QuestionVariant3" /> class.
         /// </summary>
         /// <param name="instructions">
-        /// The question, written in natural language.
+        /// The question, written in natural language. In a request with several files, it can mark one file, such as `{{take_a}}`, which plays at that point in the text.
         /// </param>
         /// <param name="criteria">
         /// The levels, ordered from lowest to highest and numbered from 0. The model reads each level's text, and the answer's `legend` returns it. A question with fewer than two levels or more than 10, or with duplicate levels, is rejected with `question_invalid`.

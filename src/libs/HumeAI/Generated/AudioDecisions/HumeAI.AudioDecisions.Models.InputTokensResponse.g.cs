@@ -9,7 +9,7 @@ namespace HumeAI.AudioDecisions
     public sealed partial class InputTokensResponse
     {
         /// <summary>
-        /// The estimated number of input tokens for the request: what `POST /v0/decisions/file` would bill it, as its response's `received.input_tokens`. The estimate counts the audio from its duration rather than the file, so it can differ slightly.
+        /// The estimated number of input tokens for the request: what `POST /v0/decisions/file` would bill it, as its response's `received.input_tokens`. The estimate counts audio from its duration rather than the file itself, so it can differ slightly.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("estimated_input_tokens")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -25,7 +25,7 @@ namespace HumeAI.AudioDecisions
         /// Initializes a new instance of the <see cref="InputTokensResponse" /> class.
         /// </summary>
         /// <param name="estimatedInputTokens">
-        /// The estimated number of input tokens for the request: what `POST /v0/decisions/file` would bill it, as its response's `received.input_tokens`. The estimate counts the audio from its duration rather than the file, so it can differ slightly.
+        /// The estimated number of input tokens for the request: what `POST /v0/decisions/file` would bill it, as its response's `received.input_tokens`. The estimate counts audio from its duration rather than the file itself, so it can differ slightly.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

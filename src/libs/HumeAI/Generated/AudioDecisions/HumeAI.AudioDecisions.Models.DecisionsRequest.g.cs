@@ -9,7 +9,7 @@ namespace HumeAI.AudioDecisions
     public sealed partial class DecisionsRequest
     {
         /// <summary>
-        /// Background information the model considers alongside the audio, such as the setting or who is speaking.
+        /// Background information the model considers alongside the audio, such as the setting or who is speaking. It cannot mark a file.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("context")]
         public string? Context { get; set; }
@@ -34,7 +34,7 @@ namespace HumeAI.AudioDecisions
         /// The questions to answer: at most 20 `noul`, `choice` and `score` questions together, and at most 5 `span` questions. Each key is a question ID you choose, such as `agent_tone`, and can be any non-empty string of up to 256 characters. The response returns each answer under the same ID.
         /// </param>
         /// <param name="context">
-        /// Background information the model considers alongside the audio, such as the setting or who is speaking.
+        /// Background information the model considers alongside the audio, such as the setting or who is speaking. It cannot mark a file.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

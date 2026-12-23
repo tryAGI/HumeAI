@@ -54,7 +54,7 @@ namespace HumeAI.AudioDecisions
         /// <summary>
         /// List runs<br/>
         /// Your organization's runs, newest first, one page at a time. The filters combine.<br/>
-        /// A run is one model inference. A successful decisions request is recorded as a run, which can take a moment to appear in this list, and under heavy load may not be recorded. A decisions request that fails before its input reaches the model, including every request rejected with a `4xx` status, has none.
+        /// A run is one decisions request that reached the model. A successful decisions request is recorded as a run, which can take a moment to appear in this list, and under heavy load may not be recorded. A decisions request that fails before its input reaches the model, including every request rejected with a `4xx` status, has none.
         /// </summary>
         /// <param name="pageSize">
         /// Default Value: 50
@@ -95,7 +95,7 @@ namespace HumeAI.AudioDecisions
         /// <summary>
         /// List runs<br/>
         /// Your organization's runs, newest first, one page at a time. The filters combine.<br/>
-        /// A run is one model inference. A successful decisions request is recorded as a run, which can take a moment to appear in this list, and under heavy load may not be recorded. A decisions request that fails before its input reaches the model, including every request rejected with a `4xx` status, has none.
+        /// A run is one decisions request that reached the model. A successful decisions request is recorded as a run, which can take a moment to appear in this list, and under heavy load may not be recorded. A decisions request that fails before its input reaches the model, including every request rejected with a `4xx` status, has none.
         /// </summary>
         /// <param name="pageSize">
         /// Default Value: 50
@@ -463,7 +463,44 @@ namespace HumeAI.AudioDecisions
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // The credential does not grant access to this API. Contact support to request access.
+                            // The organization's billing does not allow the request, for example because it has no payment method on file, has an unpaid invoice or has used up its credits; `message` says why and what to do. An unpaid invoice refuses every operation here; having no payment method refuses only asking for decisions; any other reason refuses asking for decisions and counting input tokens. An admin can resolve it in the Hume Cloud portal.
+                            if ((int)__response.StatusCode == 402)
+                            {
+                                string? __content_402 = null;
+                                global::System.Exception? __exception_402 = null;
+                                global::HumeAI.AudioDecisions.ErrorBody? __value_402 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::HumeAI.AudioDecisions.ErrorBody.FromJson(__content_402, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::HumeAI.AudioDecisions.ErrorBody.FromJson(__content_402, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_402 = __ex;
+                                }
+
+
+                                throw global::HumeAI.AudioDecisions.ApiException<global::HumeAI.AudioDecisions.ErrorBody>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_402 is { Length: > 0 } ? __content_402 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_402,
+                                    responseBody: __content_402,
+                                    responseObject: __value_402,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // The credential does not grant access to this API. Check the API key's permissions on the API keys page of Hume Cloud. If the organization lacks access, use the contact form at https://www.hume.ai/contact-form.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
