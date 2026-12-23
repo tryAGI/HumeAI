@@ -12,3 +12,5 @@ autosdk generate openapi.yaml \
   --targetFramework net10.0 \
   --output Generated \
   --exclude-deprecated-operations
+
+bash generate-audio-decisions.sh
