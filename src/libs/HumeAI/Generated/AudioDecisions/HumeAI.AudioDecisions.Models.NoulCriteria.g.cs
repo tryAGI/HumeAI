@@ -9,13 +9,13 @@ namespace HumeAI.AudioDecisions
     public sealed partial class NoulCriteria
     {
         /// <summary>
-        /// What counts as a yes answer.
+        /// What counts as a yes answer. In a request with several files, it can mark one file, such as `{{take_a}}`, which plays at that point in the text.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("true")]
         public string? True { get; set; }
 
         /// <summary>
-        /// What counts as a no answer.
+        /// What counts as a no answer. In a request with several files, it can mark one file, such as `{{take_a}}`, which plays at that point in the text.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("false")]
         public string? False { get; set; }
@@ -30,10 +30,10 @@ namespace HumeAI.AudioDecisions
         /// Initializes a new instance of the <see cref="NoulCriteria" /> class.
         /// </summary>
         /// <param name="true">
-        /// What counts as a yes answer.
+        /// What counts as a yes answer. In a request with several files, it can mark one file, such as `{{take_a}}`, which plays at that point in the text.
         /// </param>
         /// <param name="false">
-        /// What counts as a no answer.
+        /// What counts as a no answer. In a request with several files, it can mark one file, such as `{{take_a}}`, which plays at that point in the text.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

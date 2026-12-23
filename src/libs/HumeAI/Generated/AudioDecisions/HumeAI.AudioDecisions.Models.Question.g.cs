@@ -52,7 +52,7 @@ namespace HumeAI.AudioDecisions
             : throw new global::System.InvalidOperationException($"Expected union variant 'Noul' but the value was {ToString()}.");
 
         /// <summary>
-        /// Asks which of two or more unordered options applies.
+        /// Asks which of two or more unordered options applies. The question can hold up to 2,000 characters in total, counting `instructions` and every option's `name` and `description`. A question over the total is rejected with `question_invalid`.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::HumeAI.AudioDecisions.QuestionVariant2? Choice { get; init; }
@@ -126,7 +126,7 @@ namespace HumeAI.AudioDecisions
             : throw new global::System.InvalidOperationException($"Expected union variant 'Score' but the value was {ToString()}.");
 
         /// <summary>
-        /// Asks when an event occurs in the audio.
+        /// Asks when an event occurs in the audio. Send it in a request with one file, uploaded as `file`.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::HumeAI.AudioDecisions.QuestionVariant4? Span { get; init; }

@@ -7,7 +7,7 @@ namespace HumeAI.AudioDecisions
         /// <summary>
         /// List runs<br/>
         /// Your organization's runs, newest first, one page at a time. The filters combine.<br/>
-        /// A run is one model inference. A successful decisions request is recorded as a run, which can take a moment to appear in this list, and under heavy load may not be recorded. A decisions request that fails before its input reaches the model, including every request rejected with a `4xx` status, has none.
+        /// A run is one decisions request that reached the model. A successful decisions request is recorded as a run, which can take a moment to appear in this list, and under heavy load may not be recorded. A decisions request that fails before its input reaches the model, including every request rejected with a `4xx` status, has none.
         /// </summary>
         /// <param name="pageSize">
         /// Default Value: 50
@@ -34,7 +34,7 @@ namespace HumeAI.AudioDecisions
         /// <summary>
         /// List runs<br/>
         /// Your organization's runs, newest first, one page at a time. The filters combine.<br/>
-        /// A run is one model inference. A successful decisions request is recorded as a run, which can take a moment to appear in this list, and under heavy load may not be recorded. A decisions request that fails before its input reaches the model, including every request rejected with a `4xx` status, has none.
+        /// A run is one decisions request that reached the model. A successful decisions request is recorded as a run, which can take a moment to appear in this list, and under heavy load may not be recorded. A decisions request that fails before its input reaches the model, including every request rejected with a `4xx` status, has none.
         /// </summary>
         /// <param name="pageSize">
         /// Default Value: 50

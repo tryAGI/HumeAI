@@ -210,55 +210,63 @@ namespace HumeAI.AudioDecisions
         /// <summary>
         ///
         /// </summary>
-        public global::HumeAI.AudioDecisions.InputTokensRequest? Type43 { get; set; }
+        public global::HumeAI.AudioDecisions.FileDuration? Type43 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HumeAI.AudioDecisions.InputTokensResponse? Type44 { get; set; }
+        public global::HumeAI.AudioDecisions.InputTokensRequest? Type44 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HumeAI.AudioDecisions.RunStatus? Type45 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::HumeAI.AudioDecisions.FileDuration>? Type45 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HumeAI.AudioDecisions.RunReceived? Type46 { get; set; }
+        public global::HumeAI.AudioDecisions.InputTokensResponse? Type46 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public long? Type47 { get; set; }
+        public global::HumeAI.AudioDecisions.RunStatus? Type47 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HumeAI.AudioDecisions.RunSummary? Type48 { get; set; }
+        public global::HumeAI.AudioDecisions.RunReceived? Type48 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.DateTime? Type49 { get; set; }
+        public long? Type49 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HumeAI.AudioDecisions.RunsPage? Type50 { get; set; }
+        public global::HumeAI.AudioDecisions.RunSummary? Type50 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::HumeAI.AudioDecisions.RunSummary>? Type51 { get; set; }
+        public global::System.DateTime? Type51 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HumeAI.AudioDecisions.Run? Type52 { get; set; }
+        public global::HumeAI.AudioDecisions.RunsPage? Type52 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public object? Type53 { get; set; }
+        public global::System.Collections.Generic.IList<global::HumeAI.AudioDecisions.RunSummary>? Type53 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::HumeAI.AudioDecisions.DecisionsCreateRequest? Type54 { get; set; }
+        public global::HumeAI.AudioDecisions.Run? Type54 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public byte[]? Type55 { get; set; }
+        public object? Type55 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::HumeAI.AudioDecisions.DecisionsCreateRequest? Type56 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public byte[]? Type57 { get; set; }
 
         /// <summary>
         ///

@@ -4,7 +4,7 @@
 namespace HumeAI.AudioDecisions
 {
     /// <summary>
-    /// Evaluate one audio file against one or more questions, or estimate the input tokens of a request.<br/>
+    /// Evaluate one or more audio files against one or more questions, or estimate the input tokens of a request.<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
     /// </summary>

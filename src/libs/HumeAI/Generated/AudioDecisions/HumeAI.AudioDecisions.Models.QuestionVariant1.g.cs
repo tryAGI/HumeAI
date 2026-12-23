@@ -16,7 +16,7 @@ namespace HumeAI.AudioDecisions
         public global::HumeAI.AudioDecisions.QuestionVariant1Type Type { get; set; }
 
         /// <summary>
-        /// The question, written in natural language.
+        /// The question, written in natural language. In a request with several files, it can mark one file, such as `{{take_a}}`, which plays at that point in the text.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("instructions")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -38,7 +38,7 @@ namespace HumeAI.AudioDecisions
         /// Initializes a new instance of the <see cref="QuestionVariant1" /> class.
         /// </summary>
         /// <param name="instructions">
-        /// The question, written in natural language.
+        /// The question, written in natural language. In a request with several files, it can mark one file, such as `{{take_a}}`, which plays at that point in the text.
         /// </param>
         /// <param name="type">
         /// The question's primitive. Always `noul`.

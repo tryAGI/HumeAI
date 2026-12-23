@@ -45,7 +45,7 @@ namespace HumeAI.AudioDecisions
 
 
         /// <summary>
-        /// Evaluate one audio file against one or more questions, or estimate the input tokens of a request.
+        /// Evaluate one or more audio files against one or more questions, or estimate the input tokens of a request.
         /// </summary>
         public DecisionsClient Decisions { get; }
 

@@ -16,7 +16,7 @@ namespace HumeAI.AudioDecisions
         public global::HumeAI.AudioDecisions.AnswerVariant4Type Type { get; set; }
 
         /// <summary>
-        /// The spans where the described event may occur, in order of `audio_start_ms`. Overlapping candidates are merged. An empty array means the event was not found.
+        /// The spans where the described event may occur, in order of `audio_start_ms`. Each has a `probability` of at least 0.5. Spans can overlap, as when two events of the kind described happen at once. An empty array means the event was not found.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("spans")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -32,7 +32,7 @@ namespace HumeAI.AudioDecisions
         /// Initializes a new instance of the <see cref="AnswerVariant4" /> class.
         /// </summary>
         /// <param name="spans">
-        /// The spans where the described event may occur, in order of `audio_start_ms`. Overlapping candidates are merged. An empty array means the event was not found.
+        /// The spans where the described event may occur, in order of `audio_start_ms`. Each has a `probability` of at least 0.5. Spans can overlap, as when two events of the kind described happen at once. An empty array means the event was not found.
         /// </param>
         /// <param name="type">
         /// The primitive of the question answered. Always `span`.
